@@ -1,0 +1,55 @@
+# Douyin-RAG Docker Compose配置
+# 支持一键启动完整服务
+
+version: '3.8'
+
+services:
+  # 后端服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: douyin-rag-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - QWEN_API_KEY=${QWEN_API_KEY}
+      - QWEN_BASE_URL=${QWEN_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      - QWEN_CHAT_MODEL=${QWEN_CHAT_MODEL:-qwen-plus}
+      - QWEN_EMBEDDING_MODEL=${QWEN_EMBEDDING_MODEL:-text-embedding-v3}
+      - EMBEDDING_PROVIDER=${EMBEDDING_PROVIDER:-qwen}
+      - STARTUP_VALIDATE=${STARTUP_VALIDATE:-true}
+    volumes:
+      - ./backend/storage:/app/storage
+      - ./backend/.env:/app/.env:ro
+    networks:
+      - douyin-rag-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # 前端服务
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: douyin-rag-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - douyin-rag-network
+
+networks:
+  douyin-rag-network:
+    driver: bridge
+
+volumes:
+  storage:
