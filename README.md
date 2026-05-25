@@ -43,20 +43,6 @@ douyin-rag-pro/
   README.md
 ```
 
-## Privacy Notes
-
-Do not commit these files or folders:
-
-- `backend/.env`
-- `frontend/.env`
-- `backend/storage/`
-- `backend/.venv/`
-- `frontend/node_modules/`
-- `frontend/dist/`
-- logs, coverage reports, local screenshots, or personal documents
-
-The included `.gitignore` already excludes these paths.
-
 ## Prerequisites
 
 - Python 3.12
@@ -164,7 +150,4 @@ docker compose up --build
 
 The Docker setup stores runtime data under `backend/storage/`, which is intentionally ignored by Git.
 
-## License
-
-Add your preferred license before publishing.
 
