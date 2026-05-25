@@ -38,7 +38,7 @@ douyin-rag-pro/
   README.md
 ```
 
-## 先决条件
+## 环境配置
 
 - Python 3.12
 - Node.js 20+ 与 npm
@@ -140,6 +140,6 @@ uv run python -m pytest tests/integration/api/test_health.py -q
 docker compose up --build
 ```
 
-容器运行时的数据会存放于 `backend/storage/`（该目录已在 .gitignore 中忽略）。
+容器运行时的数据会存放于 `backend/storage/`。
 
 
